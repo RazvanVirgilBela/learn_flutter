@@ -8,34 +8,48 @@ class Homepage extends StatefulWidget {
 }
 
 class _HomepageState extends State<Homepage> {
-  int _numberOfTimesTapped = 0;
+  double _boxHeight = 100.0;
+  double _boxWidth = 100.0;
+  var _boxColor = Colors.amber;
+  double _boxX = -1;
+  double _boxY = -1;
 
-  void _increaseNumver() {
+  void _expandBox() {
     setState(() {
-      _numberOfTimesTapped++;
+      _boxHeight = 300.0;
+      _boxWidth = 300.0;
+    });
+  }
+
+  void _changeBoxColor() {
+    setState(() {
+      _boxColor = Colors.blue;
+    });
+  }
+
+  void _moveBox() {
+    setState(() {
+      _boxX = 1;
+      _boxY = 1;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Text(
-              'Tapped ${_numberOfTimesTapped} times',
-              style: TextStyle(fontSize: 30.0),
+    return GestureDetector(
+      onTap: _moveBox,
+      child: Scaffold(
+        backgroundColor: const Color(0xff85CED1),
+        body: Center(
+          child: AnimatedContainer(
+            duration: Duration(milliseconds: 600),
+            alignment: Alignment(_boxX, _boxY),
+            child: Container(
+              height: _boxHeight,
+              width: _boxWidth,
+              color: _boxColor,
             ),
-            GestureDetector(
-              onTap: _increaseNumver,
-              child: Container(
-                padding: EdgeInsets.all(15.0),
-                color: Colors.green[200],
-                child: Text('Tap me', style: TextStyle(fontSize: 30.0)),
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
