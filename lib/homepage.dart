@@ -1,7 +1,3 @@
-import 'package:learn_flutter/pages/home.dart';
-import 'package:learn_flutter/pages/message.dart';
-import 'package:learn_flutter/pages/profile.dart';
-import 'package:learn_flutter/pages/settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Homepage extends StatefulWidget {
@@ -12,33 +8,35 @@ class Homepage extends StatefulWidget {
 }
 
 class _HomepageState extends State<Homepage> {
-  int _selectedIndex = 0;
+  int _numberOfTimesTapped = 0;
 
-  void _navigateBottomBar(int index) {
+  void _increaseNumver() {
     setState(() {
-      _selectedIndex = index;
+      _numberOfTimesTapped++;
     });
   }
-
-  final List<Widget> _pages = [Home(), Message(), Settings(), Profile()];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: _pages[_selectedIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _selectedIndex,
-        onTap: _navigateBottomBar,
-        type: BottomNavigationBarType.fixed,
-        items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-          BottomNavigationBarItem(icon: Icon(Icons.message), label: 'Message'),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.settings),
-            label: 'Settings',
-          ),
-          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
-        ],
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            Text(
+              'Tapped ${_numberOfTimesTapped} times',
+              style: TextStyle(fontSize: 30.0),
+            ),
+            GestureDetector(
+              onTap: _increaseNumver,
+              child: Container(
+                padding: EdgeInsets.all(15.0),
+                color: Colors.green[200],
+                child: Text('Tap me', style: TextStyle(fontSize: 30.0)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
