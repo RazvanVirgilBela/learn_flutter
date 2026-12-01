@@ -1,15 +1,20 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:learn_flutter/main.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('MainApp displays posts in a scrollable list', (
+  testWidgets('Bottom navigation updates the selected item', (
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(const MainApp());
 
-    await tester.scrollUntilVisible(find.text('post 4'), 400);
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
 
-    expect(find.text('post 4'), findsOneWidget);
+    final bottomNavigationBar = tester.widget<BottomNavigationBar>(
+      find.byType(BottomNavigationBar),
+    );
+    expect(bottomNavigationBar.currentIndex, 2);
   });
 }
