@@ -7,44 +7,31 @@ class Homepage extends StatefulWidget {
   State<Homepage> createState() => _HomepageState();
 }
 
-class _HomepageState extends State<Homepage>
-    with SingleTickerProviderStateMixin {
-  //create the animation controller
-  late AnimationController _animationController;
-  // initialize the animation controller
-  @override
-  void initState() {
-    super.initState();
-    _animationController = AnimationController(
-      vsync: this,
-      duration: Duration(seconds: 1),
-    );
-  }
-
-  bool videoPlaying = false;
-  void _iconTapped() {
-    if (videoPlaying == false) {
-      _animationController.forward();
-      videoPlaying = true;
-    } else {
-      _animationController.reverse();
-      videoPlaying = false;
-    }
-  }
-
-  // method for when user tap icon
+class _HomepageState extends State<Homepage> {
+  double _currentValue = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: GestureDetector(
-          onTap: _iconTapped,
-          child: AnimatedIcon(
-            icon: AnimatedIcons.menu_arrow,
-            progress: _animationController,
-            size: 180.0,
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Text(_currentValue.toString(), style: TextStyle(fontSize: 20.0)),
+          Slider(
+            value: _currentValue,
+            min: 0,
+            max: 10,
+            divisions: 10,
+            label: _currentValue.toString(),
+            activeColor: Colors.blue[100],
+            inactiveColor: Colors.red[100],
+            thumbColor: Colors.red,
+            onChanged: (value) {
+              setState(() {
+                _currentValue = value;
+              });
+            },
           ),
-        ),
+        ],
       ),
     );
   }
