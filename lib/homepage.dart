@@ -1,56 +1,70 @@
 import 'package:material_ui/material_ui.dart';
 
-class Homepage extends StatefulWidget {
+class Homepage extends StatelessWidget {
   const Homepage({super.key});
 
   @override
-  State<Homepage> createState() => _HomepageState();
-}
-
-class _HomepageState extends State<Homepage> {
-  DateTime _dateTime = DateTime.now();
-
-  void _showDatePicker() {
-    final today = DateTime.now();
-    showDatePicker(
-      context: context,
-      initialDate: today,
-      firstDate: DateTime(2000),
-      lastDate: DateTime(today.year + 10, today.month, today.day),
-    ).then((value) {
-      setState(() {
-        _dateTime = value!;
-      });
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return Scaffold(
-      body: Center(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            Text(_dateTime.toString(), style: TextStyle(fontSize: 20.0)),
-            MaterialButton(
-              onPressed: _showDatePicker,
-              color: colorScheme.primary,
-              child: Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: Text(
-                  'Choose Date',
-                  style: TextStyle(
-                    color: colorScheme.onPrimary,
-                    fontSize: 25.0,
-                  ),
+      backgroundColor: Colors.deepPurple[100],
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            backgroundColor: Colors.deepPurple,
+            leading: Icon(Icons.menu, color: Colors.white),
+            // title: Text(
+            //   'sliver app bar'.toUpperCase(),
+            //   style: TextStyle(
+            //     fontSize: 20,
+            //     fontWeight: FontWeight.bold,
+            //     letterSpacing: 5.0,
+            //     color: Colors.white,
+            //   ),
+            // ),
+            expandedHeight: 300.0,
+            floating: false,
+            pinned: true,
+            flexibleSpace: FlexibleSpaceBar(
+              background: Container(color: Colors.pink),
+              title: Text(
+                'sliver app bar'.toUpperCase(),
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 5.0,
+                  color: Colors.white,
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: ClipRRect(
+                borderRadius: BorderRadiusGeometry.circular(20.0),
+                child: Container(height: 400.0, color: Colors.deepPurple[300]),
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: ClipRRect(
+                borderRadius: BorderRadiusGeometry.circular(20.0),
+                child: Container(height: 400.0, color: Colors.deepPurple[300]),
+              ),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(20.0),
+              child: ClipRRect(
+                borderRadius: BorderRadiusGeometry.circular(20.0),
+                child: Container(height: 400.0, color: Colors.deepPurple[300]),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
