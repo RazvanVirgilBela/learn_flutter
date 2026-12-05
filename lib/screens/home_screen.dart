@@ -6,16 +6,14 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(20),
-          child: Container(
-            height: 200,
-            width: 200,
-            color: Colors.blue,
-            child: Image.asset('lib/images/image.png', fit: BoxFit.contain),
-          ),
-        ),
+      body: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(flex: 3, child: Container(color: Colors.deepPurple[600])),
+          Expanded(flex: 2, child: Container(color: Colors.deepPurple[400])),
+          Expanded(flex: 1, child: Container(color: Colors.deepPurple[200])),
+        ],
       ),
     );
   }
