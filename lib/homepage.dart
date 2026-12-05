@@ -1,3 +1,6 @@
+import 'package:learn_flutter/tabs/first_tab.dart';
+import 'package:learn_flutter/tabs/second_tab.dart';
+import 'package:learn_flutter/tabs/third_tab.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Homepage extends StatelessWidget {
@@ -5,66 +8,31 @@ class Homepage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.deepPurple[100],
-      body: CustomScrollView(
-        slivers: [
-          SliverAppBar(
-            backgroundColor: Colors.deepPurple,
-            leading: Icon(Icons.menu, color: Colors.white),
-            // title: Text(
-            //   'sliver app bar'.toUpperCase(),
-            //   style: TextStyle(
-            //     fontSize: 20,
-            //     fontWeight: FontWeight.bold,
-            //     letterSpacing: 5.0,
-            //     color: Colors.white,
-            //   ),
-            // ),
-            expandedHeight: 300.0,
-            floating: false,
-            pinned: true,
-            flexibleSpace: FlexibleSpaceBar(
-              background: Container(color: Colors.pink),
-              title: Text(
-                'sliver app bar'.toUpperCase(),
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 5.0,
-                  color: Colors.white,
-                ),
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(
+            'tab bar'.toUpperCase(),
+            style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 4),
+          ),
+        ),
+        body: Column(
+          children: [
+            TabBar(
+              tabs: [
+                Tab(icon: Icon(Icons.home, color: Colors.deepPurple)),
+                Tab(icon: Icon(Icons.settings, color: Colors.deepPurple)),
+                Tab(icon: Icon(Icons.person, color: Colors.deepPurple)),
+              ],
+            ),
+            Expanded(
+              child: TabBarView(
+                children: [FirstTab(), SecondTab(), ThirdTab()],
               ),
             ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: ClipRRect(
-                borderRadius: BorderRadiusGeometry.circular(20.0),
-                child: Container(height: 400.0, color: Colors.deepPurple[300]),
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: ClipRRect(
-                borderRadius: BorderRadiusGeometry.circular(20.0),
-                child: Container(height: 400.0, color: Colors.deepPurple[300]),
-              ),
-            ),
-          ),
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: ClipRRect(
-                borderRadius: BorderRadiusGeometry.circular(20.0),
-                child: Container(height: 400.0, color: Colors.deepPurple[300]),
-              ),
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
