@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:learn_flutter/homepage.dart';
 
 void main() {
   runApp(const MainApp());
@@ -12,7 +11,14 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Homepage(),
+      home: Scaffold(
+        appBar: AppBar(
+          elevation: 0,
+          title: Text('A P P B A R'),
+          leading: IconButton(onPressed: () {}, icon: Icon(Icons.menu)),
+          actions: [IconButton(onPressed: () {}, icon: Icon(Icons.share))],
+        ),
+      ),
       theme: ThemeData(
         primarySwatch: Colors.deepPurple,
         appBarTheme: AppBarTheme(
