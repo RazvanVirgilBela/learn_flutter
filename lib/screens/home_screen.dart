@@ -6,21 +6,16 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GridView.builder(
-        itemCount: 5,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3,
+      body: Center(
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: Container(
+            height: 200,
+            width: 200,
+            color: Colors.blue,
+            child: Image.asset('lib/images/image.png', fit: BoxFit.contain),
+          ),
         ),
-        itemBuilder: ((context, index) {
-          return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Container(
-              height: 50,
-              width: 50,
-              color: Colors.deepPurple[200],
-            ),
-          );
-        }),
       ),
     );
   }
