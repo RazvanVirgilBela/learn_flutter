@@ -15,8 +15,8 @@ class MainApp extends StatelessWidget {
       home: Homepage(),
       theme: ThemeData(
         primarySwatch: Colors.deepPurple,
-        appBarTheme: const AppBarTheme(
-          backgroundColor: Colors.deepPurple,
+        appBarTheme: AppBarTheme(
+          backgroundColor: Colors.deepPurple[300],
           foregroundColor: Colors.white,
         ),
       ),

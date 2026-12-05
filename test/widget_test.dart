@@ -10,7 +10,7 @@ void main() {
     final appBarFinder = find.byType(AppBar);
     final appBarTheme = Theme.of(tester.element(appBarFinder)).appBarTheme;
 
-    expect(appBarTheme.backgroundColor, Colors.deepPurple);
+    expect(appBarTheme.backgroundColor, Colors.deepPurple[300]);
     expect(appBarTheme.foregroundColor, Colors.white);
   });
 }
