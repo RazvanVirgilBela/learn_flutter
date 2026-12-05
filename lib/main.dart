@@ -1,3 +1,4 @@
+import 'package:learn_flutter/screens/home_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -11,14 +12,7 @@ class MainApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          elevation: 0,
-          title: Text('A P P B A R'),
-          leading: IconButton(onPressed: () {}, icon: Icon(Icons.menu)),
-          actions: [IconButton(onPressed: () {}, icon: Icon(Icons.share))],
-        ),
-      ),
+      home: HomeScreen(),
       theme: ThemeData(
         primarySwatch: Colors.deepPurple,
         appBarTheme: AppBarTheme(
