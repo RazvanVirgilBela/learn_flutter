@@ -4,16 +4,25 @@ import 'package:learn_flutter/main.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Tapping the box expands it', (WidgetTester tester) async {
+  testWidgets('Choose Date button uses the app primary color', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const MainApp());
 
-    final box = find.byType(Container);
-    expect(tester.getSize(box).height, 100.0);
+    final buttonFinder = find.byType(MaterialButton);
+    final button = tester.widget<MaterialButton>(buttonFinder);
+    final colorScheme = Theme.of(tester.element(buttonFinder)).colorScheme;
 
-    await tester.tap(box);
-    await tester.pump();
+    expect(colorScheme.primary, Colors.red);
+    expect(button.color, Colors.red);
+  });
 
-    expect(tester.getSize(box).height, 300.0);
-    expect(tester.getSize(box).width, 300.0);
+  testWidgets('Choose Date opens the date picker', (WidgetTester tester) async {
+    await tester.pumpWidget(const MainApp());
+
+    await tester.tap(find.text('Choose Date'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DatePickerDialog), findsOneWidget);
   });
 }
